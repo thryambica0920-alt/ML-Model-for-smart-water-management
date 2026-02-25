@@ -8,10 +8,7 @@ import matplotlib.pyplot as plt
 from sklearn.ensemble import RandomForestRegressor, IsolationForest
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_squared_error, r2_score
-
-# -----------------------------
 # STEP 1: CREATE DATASET (Sample realistic Bangalore data)
-# -----------------------------
 data = pd.DataFrame({
 'year': np.arange(2010, 2024),
 'population_million': [8.5, 8.7, 8.9, 9.2, 9.5, 9.8, 10.2, 10.6, 11.0, 11.5, 12.0, 12.5, 13.0, 13.5],
@@ -21,10 +18,7 @@ data = pd.DataFrame({
 'pressure': [50, 52, 48, 49, 47, 46, 45, 44, 43, 42, 41, 40, 39, 38],
 'demand_MLD': [900, 920, 950, 1000, 1050, 1100, 1150, 1200, 1300, 1400, 1500, 1600, 1700, 1800]
 })
-
-# -----------------------------
 # STEP 2: DEMAND FORECAST MODEL (AI)
-# -----------------------------
 X = data[['year', 'population_million', 'temperature', 'humidity']]
 y = data['demand_MLD']
 
@@ -39,9 +33,7 @@ y_pred = model.predict(X_test)
 print("MSE:", mean_squared_error(y_test, y_pred))
 print("R2 Score:", r2_score(y_test, y_pred))
 
-# -----------------------------
 # STEP 3: FUTURE PREDICTION (2024–2040)
-# -----------------------------
 future_years = np.arange(2024, 2041)
 
 future_data = pd.DataFrame({
@@ -53,18 +45,12 @@ future_data = pd.DataFrame({
 
 future_predictions = model.predict(future_data)
 
-# -----------------------------
 # STEP 4: LEAKAGE DETECTION (AI)
-# -----------------------------
 leak_features = data[['water_flow', 'pressure']]
-
 iso_forest = IsolationForest(contamination=0.2)
 data['anomaly'] = iso_forest.fit_predict(leak_features)
 
-# -----------------------------
 # STEP 5: PLOTTING RESULTS
-# -----------------------------
-
 # Demand Forecast Graph
 plt.figure()
 plt.plot(data['year'], data['demand_MLD'], label="Actual Demand")
